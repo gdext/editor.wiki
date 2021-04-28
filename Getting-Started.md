@@ -5,12 +5,12 @@ To work with GDExt code you need:
 * [Git Client](https://git-scm.com/downloads/guis/)
 
 # Setup The Workspace
-After you've cloned the repository, navigate into it's directory (in this wiki, we'll refer to it as `./editor`). After that open command prompt window and type the following:
+After you've cloned the repository, navigate into it's directory (in this wiki, we'll refer to it as `./editor`). After that open command prompt window and type
 ```npm install```
 This will install all of the required modules for GDExt.
 
 # How it's built
-GDExt is built using [Webpack](http://webpack.js.org/) and [https://www.electronjs.org/](Electron). 
+GDExt is built using [Webpack](http://webpack.js.org/) and [Electron](https://www.electronjs.org/). 
 > Please note, that this repo does *not* contain any Electron-related code and runs in the browser, visit [gdext/electron](https://github.com/gdext/electron) for the Electron app.
 
 Here's how the file structure should look approximately:
@@ -27,12 +27,31 @@ I'll go over a few important files/directories:
 
 # Testing in Browser
 To test the app in browser, open command prompt in the `./editor` directory and run the following command:
-```npm run build```
+```
+npm run build
+```
 This will generate the destination folder and all of it's contents. After that, run:
-```npx http-server -p 8000 -c -1```
+```
+npx http-server -p 8000 -c -1
+```
 This will setup a local http server. Finally open the browser of your choice and go to `localhost:8000/dist`. You should see something like this:
 
 ![GDExt web version](https://cdn.discordapp.com/attachments/510776441084968977/825739272693743666/unknown.png)
+
+# Testing as Electron app
+Before testing, please clone the [gdext/electron repository](https://github.com/gdext/electron) to some directory (in this wiki, we'll refer to it as `./electron`). Also, open command prompt both in `./editor` and `./electron` and type `npm install` to install all the modules.
+
+After that, open command prompt in `./editor` and type:
+```
+npm run build
+```
+Then, go into `./editor/dist` and copy all the files in that directory over to `./electron/web` (replacing the old files).
+
+Finally, open command prompt in `./electron` and type in the following:
+```
+npx electron .
+```
+A window should pop up with GDExt interface. To close it, either click the "X" button in the window itself, or press `Ctrl`+`C` in the command prompt and then type `Y`.
 
 # Didn't work?
 If you've ran into a problem, try reading this page again and see if you've missed some steps.
